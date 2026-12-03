@@ -1,6 +1,8 @@
-# /qa — pre-QA skill for RL replicas
+# qa
 
-Run this on a page before handing it to manual QA. It opens the page beside the original site, hunts it the way the QAs do, fixes what it finds, and ends with a table of issues found and resolved. It tests only the pages you name.
+> Audit one page of a clone against the original site, fix what it finds, and report the rest.
+
+Run this on a page before handing it to manual QA. It opens the page beside the original site, hunts it the way a human QA would, fixes what it finds, and ends with a table of issues found and resolved. It tests only the pages you name.
 
 The checks come from real QA bug sheets.
 
@@ -26,7 +28,7 @@ The run ends with its token count, approximate cost, and how much of the 5-hour 
 
 Without the extension it falls back to the Playwright MCP or `playwright-core` for the clone only, and says in the report that the original was not compared.
 
-## Use
+## Usage
 
 From inside the build repo, with the app running:
 
@@ -39,9 +41,9 @@ From inside the build repo, with the app running:
 /qa Trends --og https://original.site/trends # give the original's URL yourself
 ```
 
-Output: `~/qa-reports/<host>/<date_time>/` → `report.md`, `bugs.csv` (only what it could not fix; paste into the QA sheet), `shots/`, `ledger-*.md`, `og-snapshots/`.
+Output: `~/qa-reports/<host>/<date_time>/` → `report.md`, `bugs.csv` (only what it could not fix; for your bug tracker), `shots/`, `ledger-*.md`, `og-snapshots/`.
 
-## What it will and won't do
+## Behaviour and guardrails
 
 - Stays on the named page. Links to other pages are clicked once to check the destination, never tested further.
 - Runs on Opus 5.5 at high effort (`model` and `effort` in SKILL.md) and never above it, whatever the session is on.
@@ -54,4 +56,4 @@ Output: `~/qa-reports/<host>/<date_time>/` → `report.md`, `bugs.csv` (only wha
 
 ## Sharing
 
-Zip this folder or push it to your own private repo. Teammates copy it to their own `~/.claude/skills/qa/`.
+Zip this folder or push it to your own private repo. Others copy it to their own `~/.claude/skills/qa/`.
