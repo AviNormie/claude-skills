@@ -6,8 +6,8 @@ Copy this into `<scratchpad>/page-agent-brief.md`, fill in the angle brackets on
 # Brief: build <product> pages (shared by all page agents)
 
 You're building some pages of a local 1:1 clone of <product> (<OG base URL>). Several agents work on the same
-checkout in parallel, each owning different pages. **The original site (OG) wins over everything**: the blueprint
-and these notes only point at what to look at; build it the way OG does.
+checkout in parallel, each owning different pages. **The original site (OG) wins over everything**: the site notes
+and this brief only point at what to look at; build it the way OG does.
 
 Your pages: <filled per agent: route → OG URL, one per line>.
 
@@ -24,13 +24,13 @@ Your pages: <filled per agent: route → OG URL, one per line>.
 - Everything offline: any asset a page needs is downloaded from OG into <public dir> at OG's relative path.
 - Links leaving OG's domain stay visible but inert: use <ExternalLink component>.
 
-## Reference material (gitignored, under <repo>/<domain>/)
+## Reference material (gitignored, under <repo>/site-notes/)
 - <og-html dir>: raw OG HTML per page. `python3 -I <skill>/scripts/body.py <file> '<start marker>' '<end marker>'`
   prints the body without scripts. Read the page's inline scripts for its AJAX endpoints and behaviour.
 - `<skill>/scripts/fetch.sh <url> <out>`: polite cached GET of OG. Fetch AJAX fragments (tabs, sort, paging,
   modals) into <harvest dir>/raw/<your-area>/. A few hundred requests at most.
 - OG's shared JS: <path>.
-- Blueprint: 01-topology.md (routes, params), 04-ui-contract.md (behaviour, quirk policy), 05-task-catalog.md.
+- Site notes: route table, entities, behaviour notes per page, quirk policy (under <repo>/site-notes/).
 - Headless Chrome: `node <scripts>/shot.mjs <url> <out.png> [w] [h] [full 1|0]`,
   `node <scripts>/eval.mjs <url> '<js expr>'` (prints the value plus failed and off-host requests),
   `VP=375x812 node <scripts>/steps.mjs <url> <out.png|-> '<json steps>' '<js expr>'`,

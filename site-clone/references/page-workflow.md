@@ -6,8 +6,8 @@ Work in `RUN = <scratchpad>/<page-slug>/` for screenshots, harvested fragments a
 
 ## 1. Identify the page
 
-- Route, OG URL and URL params from `01-topology.md`. If the page is a template (a factsheet, a detail page), pick a representative entity and two more that differ (with/without optional sections, long names, missing data).
-- The behaviour contract for the page in `04-ui-contract.md`, and its row in `05-task-catalog.md` (what an agent will be asked to do here: those paths must work).
+- Route, OG URL and URL params from the site notes' route table. If the page is a template (a factsheet, a detail page), pick a representative entity and two more that differ (with/without optional sections, long names, missing data).
+- The page's behaviour notes in the site notes, and the main tasks a visitor does here (those paths must work).
 - Record: `route | OG URL | entities | contract notes`.
 
 ## 2. Capture OG
@@ -90,7 +90,7 @@ Go through `RUN/behaviour.md` line by line on the clone beside OG (`scripts/step
 
 ## Completion checklist
 
-- [ ] Route, OG URL and entities identified from the scoper output.
+- [ ] Route, OG URL and entities identified in the site notes.
 - [ ] Full page and every state captured at 1440 and 375.
 - [ ] Inventory complete; every item built or listed as a gap with the reason.
 - [ ] DOM and classes match OG; whitespace between inline elements matches.
