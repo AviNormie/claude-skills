@@ -1,7 +1,7 @@
 ---
 name: qa
 description: Pre-QA pass for ONE page of an RL replica. Takes tab names or frontend URLs, hunts that page the way the human QAs do (side by side with the original site), fixes what it finds, and ends with a table of issues found and resolved. Run only when the user types /qa.
-argument-hint: "<tab name | frontend URL> [more targets…] [--mode fix|check|retest] [--og <original URL>] [--context <path-to-rl-context>]"
+argument-hint: "<tab name | frontend URL> [more targets…] [--mode fix|check|retest] [--og <original URL>] [--notes <path-to-site-notes>]"
 disable-model-invocation: true
 model: claude-opus-5-5
 effort: high
@@ -22,15 +22,15 @@ Arguments: $ARGUMENTS
 
 **Targets.** Every positional argument is one page to test:
 - a frontend URL (`http://localhost:3000/trends`) → that page;
-- a tab name (`Trends`, `"Media Lists"`, `Positions`) → resolve it to a URL: the route table in `03-blueprint/01-topology.md`, then the app's router/nav source, then the nav of the running app.
+- a tab name (`Trends`, `"Media Lists"`, `Positions`) → resolve it to a URL: the route table in the site notes (`site-notes/routes.md`, written by site-clone), then the app's router/nav source, then the nav of the running app.
 
 App base comes from the URL arguments; with tab names only, use `http://localhost:3000`. No target → ask once which page and stop.
 
-**OG URL** for each target: `--og`, else the live URL the blueprint or exploration notes give for that page. If you can't find one, ask once. Open the same entity on both sides (same article, same product, same symbol) or the comparison is worthless.
+**OG URL** for each target: `--og`, else the live URL the site notes give for that page. If you can't find one, ask once. Open the same entity on both sides (same article, same product, same symbol) or the comparison is worthless.
 
 Before testing, print one line per target: `tab → clone URL → OG URL`. If a tab name matches more than one page, ask which.
 
-**Options.** `--mode fix` (default: fix what you find) · `check` (report only, edit nothing) · `retest` (section 9). `--context` (default `./rl-context`, else Glob for `03-blueprint/`). A missing blueprint is not a blocker: OG is the spec.
+**Options.** `--mode fix` (default: fix what you find) · `check` (report only, edit nothing) · `retest` (section 9). `--notes` (default `./site-notes`). Missing notes are not a blocker: OG is the spec.
 
 **Scope lock.** This run tests the target page and nothing else.
 
@@ -41,7 +41,7 @@ Before testing, print one line per target: `tab → clone URL → OG URL`. If a 
 
 ## 2. Rules that decide what "correct" means
 
-1. **OG wins.** OG as it behaves right now > blueprint > anything a QA sheet or screenshot says. Copy OG's quirks too: if OG shows `NaN`, allows duplicates, or shows its own error page, so does the clone. Never "improve" on OG.
+1. **OG wins.** OG as it behaves right now > site notes > anything a QA sheet or screenshot says. Copy OG's quirks too: if OG shows `NaN`, allows duplicates, or shows its own error page, so does the clone. Never "improve" on OG.
 2. **Off-domain is blocked.** Any link, button or redirect that leaves the clone's domain (external sites, `mailto:`, `tel:`, social, help centre, app stores, chat and feedback widgets, payment providers) stays visible and looks as it does on OG, shows `cursor: not-allowed`, and does nothing: no navigation, no hover underline or colour change. Never removed, never turned into plain text.
 3. **Login and logout are not built.** Log in, Log out, Sign in, Sign up, Register and Forgot password controls are cursor-blocked exactly like off-domain links. Never implement auth and never report it as a missing feature. A login/logout control that navigates, clears the session, or lacks the not-allowed cursor is a finding; fix it by blocking it.
 4. **Block only what cannot work.** If OG's target is in-domain and works offline, it must work in the clone. Disabling it instead gets reopened.
@@ -78,7 +78,7 @@ Before testing, print one line per target: `tab → clone URL → OG URL`. If a 
    - call `mcp__usage-meter__usage` (load it with ToolSearch `select:mcp__usage-meter__usage` if it is deferred) and save its JSON to `RUN/usage-before.json`. If the tool does not exist, the usage-meter mod is not loaded: carry on, and say so in the final reply instead of a plan-limit figure.
 2. Browser: load the Chrome tools in one ToolSearch call (`tabs_context_mcp`, `tabs_create_mcp`, `navigate`, `computer`, `javascript_tool`, `read_page`, `find`, `form_input`, `browser_batch`, `read_console_messages`, `read_network_requests`, `resize_window`). Call `tabs_context_mcp`, then open two new tabs: clone and OG. Resize both to 1440×900. Keep it quick: chain routine steps with `browser_batch`, answer text questions with `find`, `read_page` or `javascript_tool` instead of a screenshot, and take screenshots at `scale: 0.5` unless you need the detail. If the extension is unavailable, use the Playwright MCP or `playwright-core` with `channel: "chrome"` for the clone and say in the report that OG was not compared.
 3. Confirm the clone page loads. If it doesn't, tell the dev and stop.
-4. Read `references/checks.md` in full. If a blueprint exists, read only what concerns this page: its row in `01-topology.md`, its forms and behaviour contracts in `04-ui-contract.md`, the out-of-scope list in `00-overview.md`.
+4. Read `references/checks.md` in full. If site notes exist, read only what concerns this page: its row in `routes.md`, its entry in `behaviour.md`, and the out-of-scope list.
 5. Note the project's frozen "today" if it freezes the clock; dates on the clone are judged against that.
 6. Save `git status --porcelain` to `RUN/git-before.txt`.
 
@@ -145,7 +145,7 @@ Take evidence as you go: a `computer` screenshot with `save_to_disk: true`, move
 
 ## 6. Decide each finding
 
-- **Fix it** (`fix` mode) when the expected behaviour is known: you saw it on OG, the blueprint states it, or a rule in section 2 covers it. There is no cap on fixes. This includes building a missing dialog, panel or state on this page when OG shows what it does.
+- **Fix it** (`fix` mode) when the expected behaviour is known: you saw it on OG, the site notes state it, or a rule in section 2 covers it. There is no cap on fixes. This includes building a missing dialog, panel or state on this page when OG shows what it does.
 - **Leave it for the dev** when it needs a whole new route or page, seed data you cannot produce, a scope decision, something marked "OG not verified", or when two fix attempts have failed. Give them everything needed to finish it.
 - **Not a bug** when the clone already matches OG, OG lacks the thing, or it is correctly blocked. Don't touch it, and don't count it as a finding Also not a bug: a minor visual difference under rule 6 of section 2 (a few pixels, a faint tint). Don't list it.
 
