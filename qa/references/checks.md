@@ -121,7 +121,7 @@ QA retests one level deeper than the bug. A fix survives when all of these hold:
 
 ## 4. Forms and validation
 
-Find the rule on OG first (type past the limit there and note where it stops; don't save). Then the blueprint. Never invent a limit.
+Find the rule on OG first (type past the limit there and note where it stops; don't save). Then the site notes. Never invent a limit.
 
 | Case | Input |
 |---|---|

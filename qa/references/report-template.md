@@ -7,7 +7,7 @@ Write `RUN/report.md` in this structure. Keep entries tight: one line per field.
 
 - Mode: <fix|check|retest>
 - Targets: <tab> → <clone URL> → <OG URL> (one line each)
-- Context: <path to rl-context | none>
+- Context: <path to site-notes | none>
 - Write tests ran on: <scratch instance :3765/:8765 | running app with DB copy at RUN/…>
 - Ledger: <n> controls walked · Forms fuzzed: <n> · Evidence: RUN/shots/
 
@@ -63,7 +63,7 @@ Resolved: <fixed> of <found> potential QA issues (<percent>%)
 - Steps to reproduce:
   1. Open <url>
   2....
-- Expected: <OG behaviour, or the blueprint row with file and section>
+- Expected: <OG behaviour, or the site-notes entry>
 - Actual: <behaviour observed>
 - Evidence: shots/BUG-001.png
 - Likely location: `<file or component>` — <one-line fix hint>
