@@ -1,10 +1,98 @@
+<div align="center">
+
 # claude-skills
 
-Claude Code skills for building and checking offline site replicas.
+**Two [Claude Code](https://claude.com/claude-code) skills for building pixel-accurate offline replicas of websites, and for checking them against the original.**
 
-- [`site-clone/`](site-clone) builds an offline replica of a scoped website that matches the original pixel for pixel and behaviour for behaviour.
-- [`qa/`](qa) audits a clone against the original and reports the differences.
+[![License: MIT](https://img.shields.io/badge/license-MIT-blue.svg)](LICENSE)
+![Claude Code](https://img.shields.io/badge/Claude%20Code-skills-6B4FBB)
+![Node](https://img.shields.io/badge/node-%E2%89%A518-339933)
 
-## Install
+</div>
 
-Copy a folder into `~/.claude/skills/`, then run `npm install` inside `site-clone/scripts` for the screenshot helpers.
+---
+
+## Overview
+
+A replica is only useful if it behaves like the real site. These skills turn that into a repeatable workflow: one builds the clone side by side with the original, the other hunts for whatever still differs.
+
+| Skill | Command | What it does |
+|---|---|---|
+| [**site-clone**](site-clone) | `/site-clone` | Builds an offline replica of a whole site, or only the pages you name. Same markup, same pixels, same behaviour, backed by a seeded database. |
+| [**qa**](qa) | `/qa` | Opens one page of the clone beside the original, hunts for differences the way a human QA would, fixes what it can, and reports the rest. |
+
+```
+  scope of the site                                             report + bugs.csv
+        │                                                              ▲
+        ▼                                                              │
+  ┌─────────────┐   page built   ┌────────┐   issues fixed or listed   │
+  │ /site-clone │ ─────────────▶ │  /qa   │ ───────────────────────────┘
+  └─────────────┘                └────────┘
+   vendor CSS + assets            side-by-side hunt against the original
+   shared chrome + backend        interaction, layout and data checks
+   per-page screenshot diffs      uncommitted fixes you review with git diff
+```
+
+## Highlights
+
+- **The original wins.** Every decision defers to how the original site actually behaves, quirks included. Nothing is "improved".
+- **Same DOM, same CSS.** The original's stylesheet and assets are vendored unchanged wherever possible, so the clone inherits its exact rendering.
+- **Verified by pixels.** Each page is screenshot-diffed against the original at desktop and mobile widths until only live data differs.
+- **Fully offline.** Every font, image and asset is bundled. The finished clone makes no runtime calls to the internet.
+- **Parallel by design.** Full-site builds fan pages out to parallel agents by navigation group, from a shared brief.
+- **Safe by default.** Fixes are left uncommitted, dev servers are never touched, and tests run against a scratch copy of the database.
+
+## Quick start
+
+```bash
+git clone https://github.com/AviNormie/claude-skills.git
+cd claude-skills
+
+# install the skills
+mkdir -p ~/.claude/skills
+cp -R site-clone qa ~/.claude/skills/
+
+# one-time setup for the screenshot helpers
+cd ~/.claude/skills/site-clone/scripts && npm install
+bash selftest.sh        # should print: selftest ok
+```
+
+Restart Claude Code, type `/` and check that `site-clone` and `qa` appear. Then, from inside the repo you are building:
+
+```text
+/site-clone "Market News"          # clone one page
+/site-clone full --plan-only       # plan the whole site, build nothing
+/qa Trends                         # audit one page against the original
+/qa Trends --mode check            # report only, edit nothing
+```
+
+See each skill's README for every option.
+
+## Requirements
+
+- [Claude Code](https://claude.com/claude-code)
+- Node.js 18 or newer, and Google Chrome (driven through `playwright-core`, no browser download)
+- The Claude in Chrome extension, for inspecting the original in a real signed-in session
+- `python3` for the image-diff helpers
+
+## Repository layout
+
+```
+claude-skills/
+├── site-clone/
+│   ├── SKILL.md              the workflow Claude follows
+│   ├── references/           per-page loop, fidelity rules, data and backend rules, plan and brief templates
+│   └── scripts/              headless Chrome capture, harvesting, pixel diff, design-token extraction, selftest
+└── qa/
+    ├── SKILL.md              the workflow Claude follows
+    ├── references/           the check catalogue and report formats
+    └── scripts/              in-browser page audit with original-site diff, and run usage reporting
+```
+
+## Contributing
+
+Issues and pull requests are welcome. Keep changes small and match the surrounding style.
+
+## License
+
+[MIT](LICENSE)
