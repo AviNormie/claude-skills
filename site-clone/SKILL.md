@@ -1,22 +1,21 @@
 ---
 name: site-clone
 description: >-
-  Build an offline RL replica of a scoped website — the whole site, or only the
+  Build a standalone offline replica of a website — the whole site, or only the
   pages you name — matching the original ("OG") pixel for pixel and behaviour for
-  behaviour. Reads the scoper output (<domain>/03-blueprint), vendors OG's own
+  behaviour. Needs only the site's URL: it maps OG itself, vendors OG's own
   CSS and assets, builds the shared chrome and a DB-driven backend once, then
   clones each page side by side with OG in Chrome until screenshots match.
-  Triggers on "clone this site", "clone this page", "build the RL env",
-  "recreate this page", "same to same", "replicate this page exactly", or
-  "build the <tab> page".
-argument-hint: "[full | <tab name | OG URL | clone URL> ...] [--repo <path>] [--context <path>] [--plan-only]"
+  Triggers on "clone this site", "clone this page", "recreate this page",
+  "same to same", "replicate this page exactly", or "build the <tab> page".
+argument-hint: "[full | <tab name | OG URL | clone URL> ...] [--og <OG base URL>] [--repo <path>] [--plan-only]"
 ---
 
 # Site-clone
 
-Build an offline replica of a real product, used to train computer-use agents. A human QA will later open every page beside the original and file each difference. The replica has to survive that: same DOM, same pixels, same behaviour, same quirks, fully offline, driven by a real database.
+Build an offline replica of a real product. A reviewer will later open every page beside the original and list each difference. The replica has to survive that: same DOM, same pixels, same behaviour, same quirks, fully offline, driven by a real database. This skill is standalone: all it needs is OG's URL. It maps OG itself.
 
-Terms: **OG** = the original live site. **Clone** / RL = our build. **Scoper output** = the `01-research`, `02-exploration`, `03-blueprint` folders the scoper produced.
+Terms: **OG** = the original live site. **Clone** = our build. **Site notes** = the files step 4 writes while mapping OG: route table, entities, behaviour notes, done-when checks.
 
 Arguments: $ARGUMENTS
 
@@ -24,6 +23,7 @@ This file is the workflow. Read the reference files when the step that names the
 
 | File | Read at |
 |---|---|
+| `references/discovery.md` | Step 4, to map OG and write the site notes |
 | `references/page-workflow.md` | Step 6, before the first page |
 | `references/og-fidelity.md` | Step 5 and before each page; re-read before the fidelity pass |
 | `references/data-and-backend.md` | Step 5 F3, and whenever a page needs a new table, column or endpoint |
@@ -34,9 +34,9 @@ This file is the workflow. Read the reference files when the step that names the
 
 Every positional argument is a target:
 
-- `full` (or no argument on a repo with no pages built yet) → the whole site: every route in `03-blueprint/01-topology.md` that the blueprint marks in scope. Breadth-first (step 5 → 7).
-- a tab name (`Market News`, `"Fund Tools"`) → resolve it via `01-topology.md`, then the clone's nav source, then OG's nav. A nav group (a menu with children) means every child page.
-- an OG URL or a clone URL → that one page. Map it to its counterpart through the topology's route table.
+- `full` (or no argument on a repo with no pages built yet) → the whole site: every route in the site notes' route table. Breadth-first (step 5 → 7).
+- a tab name (`Market News`, `"Fund Tools"`) → resolve it via the site notes' route table, then the clone's nav source, then OG's nav. A nav group (a menu with children) means every child page.
+- an OG URL or a clone URL → that one page. Map it to its counterpart through the route table.
 
 No argument on a repo that already has pages → ask once which pages, and stop.
 
@@ -44,11 +44,11 @@ Before building, print one line per target: `name → clone route → OG URL →
 
 **Page scope** (one or more named pages): build only those pages. Shared chrome (header, footer, nav, search) is built only if it does not exist yet; if it exists and is wrong *on your page*, fix it at its root and list the other pages that use it as untested. Links to unbuilt pages stay as plain in-domain links; do not build the destination.
 
-`--plan-only`: stop after the plan in step 4. `--repo` defaults to the current git root. `--context` defaults to `<repo>/<domain>/` then a Glob for `03-blueprint/`.
+`--plan-only`: stop after the plan in step 4. `--repo` defaults to the current git root. `--og` is OG's base URL; if omitted, take it from an OG URL argument, the repo's README, or ask once.
 
 ## 2. Rules that decide what "correct" means
 
-1. **OG wins.** OG as it behaves right now > blueprint > QA sheets, screenshots and anything else. Copy OG's quirks too: its odd spacing, its stale defaults, its own error pages. Never "improve" on OG. If the blueprint and OG disagree, build OG and note it.
+1. **OG wins.** OG as it behaves right now > site notes > bug reports, screenshots and anything else. Copy OG's quirks too: its odd spacing, its stale defaults, its own error pages. Never "improve" on OG. If the notes and OG disagree, build OG and fix the notes.
 2. **Same DOM, same CSS.** Where OG ships a server-rendered page with its own stylesheet bundle, vendor that bundle unchanged and output OG's exact markup and class names, so the CSS needs no edits. Rebuild CSS from extracted tokens only when OG's styling can't be vendored (CSS-in-JS, hashed atomic classes). See `references/og-fidelity.md` §1.
 3. **Off-domain is blocked.** Every link, button or redirect that leaves OG's domain (other sites, `mailto:`, `tel:`, social, help centre, app stores, chat widgets, PDFs on other hosts) stays visible and styled as on OG, shows `cursor: not-allowed`, has no hover effect, and does nothing. Never removed, never turned into plain text. One shared component does this (e.g. `ExternalLink`).
 4. **Login and logout are never built.** Those controls are blocked the same way. Pages behind login are built as OG shows them logged out (gate page, disabled inputs).
@@ -71,11 +71,11 @@ Never commit `data.db`. Never delete a branch, local or remote. Never add Co-Aut
 
 **OG.** Click, hover, open and type freely. Anything you change on OG must be reversible and put back. Never pay, book, trade, send messages or delete existing data there. Fetch OG at human pace: cached, a few hundred requests at most (`scripts/fetch.sh`). If OG shows a bot challenge, stop and tell the user.
 
-## 4. Gate and setup
+## 4. Setup and discovery
 
-1. **Scoper output (hard gate).** Look for `<repo>/<domain>/03-blueprint/`, `sites/<domain>/03-blueprint/`, `rl-context/03-blueprint/`, any `03-blueprint/`, or `scope.md`. If the user gave a path outside the repo (e.g. `~/Downloads/<domain>`), copy it to `<repo>/<domain>/` and add `/<domain>/` to `.gitignore`. **If none exists, stop:** "No scoper output found — site-clone can't run. Run the scoper for this site first."
-2. **Repo.** Clone it if needed (next to the user's other repos). Install dependencies with the project's tools (e.g. `uv sync`, `pnpm install`). Read `AGENTS.md`/`CLAUDE.md`, `README`, and any reuse or seed-data docs before writing code. Their rules apply unless OG requires otherwise (e.g. "no Tailwind" when OG's CSS is vendored) — say so in the plan.
-3. **Read the scoper output** that applies: `00-overview.md` (phases, out of scope, "done when"), `01-topology.md` (routes, params, deep links), `02-er-diagram.md` (entities, seed counts), `04-ui-contract.md` (behaviour contracts, quirk policy), `05-task-catalog.md`. In page scope, read only the parts about your pages.
+1. **OG URL (hard gate).** You need OG's base URL and a working connection to it. If you have no URL, ask once and stop. If OG shows a bot challenge or needs a login for the pages in scope, say so and stop.
+2. **Repo.** Use `--repo` or the current git root. If it's empty, scaffold the smallest app that gives you a frontend, a backend and a database (the project's own choice if it has one). Install dependencies with the project's tools. Read `AGENTS.md`/`CLAUDE.md`, `README` and any reuse or seed-data docs before writing code. Their rules apply unless OG requires otherwise (e.g. "no Tailwind" when OG's CSS is vendored) — say so in the plan.
+3. **Map OG** following `references/discovery.md`. Write the site notes to `<repo>/site-notes/` and add `/site-notes/` to `.gitignore`. In page scope, map only the pages you were given, plus the nav and footer. The notes hold: the route table, the entities and seed sizes, behaviour notes per page, which state lives in the URL, a quirk policy, and a "done when" list per phase.
 4. **Plan.** For full scope, or more than three pages, write a plan from `references/plan-template.md` and get the user's approval before building. For one to three pages, print a five-line plan and continue.
 5. **Scratch instance.** Copy the DB to the scratchpad, start backend on 8765 and frontend on 3765 (frontend proxied to 8765), in the background. Note the frozen clock if the project has one.
 6. **Tooling.** Load the Chrome tools in one ToolSearch call (`tabs_context_mcp`, `tabs_create_mcp`, `navigate`, `computer`, `javascript_tool`, `get_page_text`, `read_page`, `find`, `resize_window`, `read_network_requests`, `read_console_messages`). If the extension is down, use the headless scripts in `scripts/` (run `npm install` in a scratch copy of `scripts/` once) — they drive local Chrome via `playwright-core`.
@@ -88,13 +88,13 @@ Build these before any page. In page scope, build only what your pages need and 
 
 **F2. Shell and routing.** Reproduce OG's URL scheme exactly (including `index.php?section=…` style routes) with one dispatcher that maps the URL to a page component; unknown routes show OG's 404. Build the shared chrome once, in OG's exact markup: header, nav with its hover/click menus, header search, footer, disclaimers, loaders. Behaviour OG does with jQuery/Bootstrap is rebuilt in components that output OG's DOM (tabs, collapses, dropdowns, modals, sliders, datepickers) — don't ship jQuery. Add the shared pieces every page needs: `ExternalLink` (rule 3), a `Modal` that portals to `<body>`, date/number formatters in OG's timezone and formats, a chart wrapper.
 
-**F3. Data layer.** Models, a deterministic seed and read APIs for the entities the in-scope pages read, following `02-er-diagram.md`. Freeze the clock. Details and the rules on migrations, ordering and seed truth are in `references/data-and-backend.md`.
+**F3. Data layer.** Models, a deterministic seed and read APIs for the entities the in-scope pages read, following the entities in the site notes. Freeze the clock. Details and the rules on migrations, ordering and seed truth are in `references/data-and-backend.md`.
 
 **F4. Shells (full scope).** Every in-scope route renders: correct `<title>`, heading, chrome, and the page's scaffolding (tabs, table headers, empty containers) in OG markup. Pages OG serves as stubs (login gates, broken pages with OG's own error body) are finished here. After F4 the whole nav clicks through.
 
 ## 6. Per page
 
-Order: Home first, finished completely; then the blueprint's phase order. For each page follow `references/page-workflow.md`:
+Order: Home first, finished completely; then the phase order in the site notes. For each page follow `references/page-workflow.md`:
 
 1. **Capture OG** — full-page screenshots at 1440 and 375, raw HTML (`fetch.sh` + `body.py`), the page's inline scripts (they name its AJAX endpoints and behaviour), and its AJAX fragments for every tab, sort, pager and modal.
 2. **Walk OG** — every control, and what it does to the DOM, the URL, focus and scroll. Note which state is in the URL and which is AJAX-only.
@@ -121,7 +121,7 @@ Rules for the fan-out:
 2. Off-domain sweep: on every page, every off-domain link is blocked and still visible; login/logout blocked.
 3. Offline sweep: load each page with the network log on; zero requests to other hosts (`scripts/eval.mjs` prints failed and off-host requests).
 4. Project checks: type-check, lint, build, backend tests, migrations upgrade and downgrade on a scratch DB, a fresh reset/seed on a scratch DB.
-5. Acceptance: the "done when" column of `00-overview.md` for each phase in scope.
+5. Acceptance: the "done when" checks in the site notes for each phase in scope.
 6. Stop the 3765/8765 servers. Confirm :3000/:8000 are untouched.
 
 ## 9. Report
@@ -141,6 +141,7 @@ site-clone/
 ├── SKILL.md                         this workflow
 ├── README.md                        what it does, install, use
 ├── references/
+│   ├── discovery.md                 map OG and write the site notes (step 4)
 │   ├── page-workflow.md             per-page capture → build → compare loop (detail for step 6)
 │   ├── og-fidelity.md               the things QA catches and how to match OG on each
 │   ├── data-and-backend.md          frozen clock, seed truth, ordering, migrations, API rules
