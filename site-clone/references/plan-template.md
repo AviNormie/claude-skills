@@ -11,7 +11,7 @@ Goal: an offline clone of <which part of the product>, matching OG in UI and beh
 Built breadth-first: every route gets a shell first, then each is filled in. Left for later: <out-of-scope areas>.
 
 ## Setup
-1. Clone <repo> to <path> (next to the other rl_* repos).
+1. Clone <repo> to <path> (next to the user's other repos).
 2. Copy the scoper output to <repo>/<domain>/ and gitignore it.
 3. Install dependencies (<backend tool>, <frontend tool>). Read AGENTS.md, <reuse/seed docs> first and follow them.
 4. No commits until you say "commit".
