@@ -51,7 +51,7 @@ QA retests one level deeper than the bug. A fix survives when all of these hold:
 1. **Every sibling got it.** Date-picker limit fixed on one calendar, filed again on the other. "Pre-applied filter" fixed three times in three places. One chart type fixed, the yearly one not.
 2. **Every path got it.** Price updates with availability shown but not without; only the X works, the handle and arrows don't.
 3. **What you built is clean inside.** New panels and pages bring their own off-domain links, mailto, 404 author pages, footers. Click every link inside anything new.
-4. **No test data left.** "Test Khan", "test", "sadasda" in the exact fields the dev typed into — the single biggest reopen cause on the clone.
+4. **No test data left.** "Test User", "test", "sadasda" in the exact fields the dev typed into — the single biggest reopen cause on the clone.
 5. **Blocked means blocked.** A disabled control without `cursor: not-allowed`, or one that still underlines on hover, comes back.
 6. **Second-level states exist.** Hard cap vs error message, errors only after Save plus the banner, placeholders returning when a date is cleared, 9 cards not 12, year jump in the calendar.
 7. **Numbers still add up.** Review count wrong after a filter fix; totals after search.
@@ -254,7 +254,7 @@ Biggest single bucket (82 rows), mostly trading and reporting pages. Skip if the
 
 ## 13. Seed data and consistency
 
-- `dom` `suspectText` kind `test-data` / `repeated-letters` → "aaaaa", "sadasda", "asdf", "test", "Test Khan", lorem, `example.com`. Check the first account QA logs in with hardest.
+- `dom` `suspectText` kind `test-data` / `repeated-letters` → "aaaaa", "sadasda", "asdf", "test", lorem, `example.com`. Check the first account QA logs in with hardest.
 - PII (real-looking names, emails, phones) is out of scope here: it is cleaned in one sweep at the end of the project. Don't check it and don't report it.
 - `data` Content fits the domain: job titles, social URLs in profile format, image matches title, no two cards sharing an image.
 - `data` Variety: dates differ per row, text not repeated across rows, names not all "Standard Experience".
