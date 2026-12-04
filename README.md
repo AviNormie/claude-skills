@@ -2,7 +2,7 @@
 
 # claude-skills
 
-**[Claude Code](https://claude.com/claude-code) skills for building pixel-accurate offline site replicas, checking them against the original, running a LinkedIn presence, and growing a YouTube channel.**
+**[Claude Code](https://claude.com/claude-code) skills for building pixel-accurate offline site replicas, checking them against the original, running a LinkedIn presence, growing a YouTube channel, and designing brand identities.**
 
 [![License: MIT](https://img.shields.io/badge/license-MIT-blue.svg)](LICENSE)
 ![Claude Code](https://img.shields.io/badge/Claude%20Code-skills-6B4FBB)
@@ -28,6 +28,7 @@ A replica is only useful if it behaves like the real site. These skills turn tha
 | [**yt-audit**](yt-audit) | `/yt-audit` | Audits a channel end to end: packaging, consistency, the first fifteen seconds, and what to fix first. |
 | [**yt-viral**](yt-viral) | `/yt-viral` | Finds what is working in your niche and ranks videos by how far each beat its own channel, then names the formula. |
 | [**yt-retention**](yt-retention) | `/yt-retention` | Reads a YouTube Studio retention export, finds where viewers leave, and says what to change. |
+| [**brandkit**](brandkit) | `/brandkit` | Generates premium brand-kit boards: logo concepts, colour, type and applications in one presentation-grade grid. |
 
 ```
   scope of the site                                             report + bugs.csv
@@ -62,7 +63,7 @@ cd claude-skills
 
 # install the skills
 mkdir -p ~/.claude/skills
-cp -R site-clone qa li-post li-audit li-profile yt-script yt-package yt-audit yt-viral yt-retention ~/.claude/skills/
+cp -R site-clone qa li-post li-audit li-profile yt-script yt-package yt-audit yt-viral yt-retention brandkit ~/.claude/skills/
 
 # one-time setup for the screenshot helpers
 cd ~/.claude/skills/site-clone/scripts && npm install
@@ -102,7 +103,8 @@ claude-skills/
 ├── li-post/                  SKILL.md and the 21-hook library (hooks.json)
 ├── li-audit/                 SKILL.md
 ├── li-profile/               SKILL.md and the scoring rubric (rubric.json)
-└── yt-script, yt-package, yt-audit, yt-viral, yt-retention/   SKILL.md each, plus small Python helpers
+├── yt-script, yt-package, yt-audit, yt-viral, yt-retention/   SKILL.md each, plus small Python helpers
+└── brandkit/                 SKILL.md
 ```
 
 ## Contributing
