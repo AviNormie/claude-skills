@@ -29,7 +29,7 @@ const html = `<!doctype html><title>Clone title</title>
 <form><label for="fn">First name</label><input id="fn" maxlength="50">
 <select aria-label="State"><option>NY</option></select><input type="date" aria-label="Start"><textarea aria-label="Notes"></textarea></form>
 <table><tr><th>UVM</th></tr></table>
-<p>Internal Server Error</p><p>Test Khan</p><p>aaaaa</p><p>As of Oct-24-2026 5:30:00AM GMT+5:30</p>
+<p>Internal Server Error</p><p>Test User</p><p>aaaaa</p><p>As of Oct-24-2026 5:30:00AM GMT+5:30</p>
 <div style="width:140px;overflow:hidden;white-space:nowrap;text-overflow:ellipsis">A very long label that will certainly be clipped here</div>
 <div style="width:5000px;height:1px"></div>
 <div role="dialog" style="position:fixed;top:10px;left:10px;width:200px;height:100px">Currency</div>

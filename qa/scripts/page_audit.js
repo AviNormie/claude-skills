@@ -222,7 +222,7 @@
   // Text that should never reach QA (confirm against OG: OG sometimes shows "NaN" itself).
   const SUSPECTS = [
     ['backend-leak', /Internal Server Error|Value error|Input should be|Traceback|\[object \w+\]|\bundefined\b|\bNaN\b|\bnull\b|Invalid Date/],
-    ['test-data', /lorem ipsum|\basdf\w*|\bsadasd\w*|\bqwerty|\btest khan\b|\btest\d*\b|\bzzqa|example\.(com|org)/i],
+    ['test-data', /lorem ipsum|\basdf\w*|\bsadasd\w*|\bqwerty|\btest\d*\b|\bzzqa|example\.(com|org)/i],
     ['repeated-letters', /\b([a-z])\1{4,}\b/i],
     ['zero-value', /\$0\.00|\b0 (min|mins|results|items)\b/i],
   ];
