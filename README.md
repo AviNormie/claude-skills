@@ -18,6 +18,7 @@ A replica is only useful if it behaves like the real site. These skills turn tha
 
 | Skill | Command | What it does |
 |---|---|---|
+| [**explainer-reel**](explainer-reel) | `/explainer-reel` | Makes a sub-90-second 3D explainer reel end to end: story, voiceover, camera-driven Remotion scene and captions. Voice engine is flexible, Sarvam recommended first. |
 | [**site-clone**](site-clone) | `/site-clone` | Builds an offline replica of a whole site, or only the pages you name. Same markup, same pixels, same behaviour, backed by a seeded database. |
 | [**qa**](qa) | `/qa` | Opens one page of the clone beside the original, hunts for differences the way a human QA would, fixes what it can, and reports the rest. |
 | [**li-post**](li-post) | `/li-post` | Turns a raw idea into a LinkedIn post: three hook options from 21 proven formulas and one full draft in your own voice. Nothing is published without your yes. |
@@ -29,7 +30,6 @@ A replica is only useful if it behaves like the real site. These skills turn tha
 | [**yt-viral**](yt-viral) | `/yt-viral` | Finds what is working in your niche and ranks videos by how far each beat its own channel, then names the formula. |
 | [**yt-retention**](yt-retention) | `/yt-retention` | Reads a YouTube Studio retention export, finds where viewers leave, and says what to change. |
 | [**brandkit**](brandkit) | `/brandkit` | Generates premium brand-kit boards: logo concepts, colour, type and applications in one presentation-grade grid. |
-| [**explainer-reel**](explainer-reel) | `/explainer-reel` | Makes a sub-90-second 3D explainer reel end to end: story, voiceover, camera-driven Remotion scene and captions. Voice engine is flexible, Sarvam recommended first. |
 | [**launch-video**](launch-video) | `/launch-video` | Builds a 30-45 second product launch video in code: beat sheet, glass-UI product screens, typed prompt, proof and call to action, exported to MP4. |
 
 ```
@@ -65,7 +65,7 @@ cd claude-skills
 
 # install the skills
 mkdir -p ~/.claude/skills
-cp -R site-clone qa li-post li-audit li-profile yt-script yt-package yt-audit yt-viral yt-retention brandkit explainer-reel launch-video ~/.claude/skills/
+cp -R explainer-reel site-clone qa li-post li-audit li-profile yt-script yt-package yt-audit yt-viral yt-retention brandkit launch-video ~/.claude/skills/
 
 # one-time setup for the screenshot helpers
 cd ~/.claude/skills/site-clone/scripts && npm install
