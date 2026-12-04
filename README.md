@@ -2,7 +2,7 @@
 
 # claude-skills
 
-**Two [Claude Code](https://claude.com/claude-code) skills for building pixel-accurate offline replicas of websites, and for checking them against the original.**
+**[Claude Code](https://claude.com/claude-code) skills for building pixel-accurate offline site replicas, checking them against the original, and running a LinkedIn presence.**
 
 [![License: MIT](https://img.shields.io/badge/license-MIT-blue.svg)](LICENSE)
 ![Claude Code](https://img.shields.io/badge/Claude%20Code-skills-6B4FBB)
@@ -20,6 +20,9 @@ A replica is only useful if it behaves like the real site. These skills turn tha
 |---|---|---|
 | [**site-clone**](site-clone) | `/site-clone` | Builds an offline replica of a whole site, or only the pages you name. Same markup, same pixels, same behaviour, backed by a seeded database. |
 | [**qa**](qa) | `/qa` | Opens one page of the clone beside the original, hunts for differences the way a human QA would, fixes what it can, and reports the rest. |
+| [**li-post**](li-post) | `/li-post` | Turns a raw idea into a LinkedIn post: three hook options from 21 proven formulas and one full draft in your own voice. Nothing is published without your yes. |
+| [**li-audit**](li-audit) | `/li-audit` | Post-mortem on what you have already published: which posts worked, why, and what to stop doing. |
+| [**li-profile**](li-profile) | `/li-profile` | Scores a LinkedIn profile out of 100 against a 12-part rubric and rewrites the parts that lose points. |
 
 ```
   scope of the site                                             report + bugs.csv
@@ -32,6 +35,10 @@ A replica is only useful if it behaves like the real site. These skills turn tha
    shared chrome + backend        interaction, layout and data checks
    per-page screenshot diffs      uncommitted fixes you review with git diff
 ```
+
+### LinkedIn skills
+
+`li-post`, `li-audit` and `li-profile` work from text you paste in (a draft idea, your analytics, your profile sections). They never post or edit anything on LinkedIn for you. `li-post` and `li-profile` pass drafts through a companion `/li-human` skill to make them read less like AI. That skill is not included here, so skip that step if you don't have it.
 
 ## Highlights
 
@@ -50,14 +57,14 @@ cd claude-skills
 
 # install the skills
 mkdir -p ~/.claude/skills
-cp -R site-clone qa ~/.claude/skills/
+cp -R site-clone qa li-post li-audit li-profile ~/.claude/skills/
 
 # one-time setup for the screenshot helpers
 cd ~/.claude/skills/site-clone/scripts && npm install
 bash selftest.sh        # should print: selftest ok
 ```
 
-Restart Claude Code, type `/` and check that `site-clone` and `qa` appear. Then, from inside the repo you are building:
+Restart Claude Code, type `/` and check that the skills appear. Then, from inside the repo you are building:
 
 ```text
 /site-clone "Market News"          # clone one page
@@ -83,10 +90,13 @@ claude-skills/
 │   ├── SKILL.md              the workflow Claude follows
 │   ├── references/           per-page loop, fidelity rules, data and backend rules, plan and brief templates
 │   └── scripts/              headless Chrome capture, harvesting, pixel diff, design-token extraction, selftest
-└── qa/
-    ├── SKILL.md              the workflow Claude follows
-    ├── references/           the check catalogue and report formats
-    └── scripts/              in-browser page audit with original-site diff, and run usage reporting
+├── qa/
+│   ├── SKILL.md              the workflow Claude follows
+│   ├── references/           the check catalogue and report formats
+│   └── scripts/              in-browser page audit with original-site diff, and run usage reporting
+├── li-post/                  SKILL.md and the 21-hook library (hooks.json)
+├── li-audit/                 SKILL.md
+└── li-profile/               SKILL.md and the scoring rubric (rubric.json)
 ```
 
 ## Contributing
