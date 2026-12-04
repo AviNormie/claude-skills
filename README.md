@@ -2,7 +2,7 @@
 
 # claude-skills
 
-**[Claude Code](https://claude.com/claude-code) skills for building pixel-accurate offline site replicas, checking them against the original, and running a LinkedIn presence.**
+**[Claude Code](https://claude.com/claude-code) skills for building pixel-accurate offline site replicas, checking them against the original, running a LinkedIn presence, and growing a YouTube channel.**
 
 [![License: MIT](https://img.shields.io/badge/license-MIT-blue.svg)](LICENSE)
 ![Claude Code](https://img.shields.io/badge/Claude%20Code-skills-6B4FBB)
@@ -23,6 +23,11 @@ A replica is only useful if it behaves like the real site. These skills turn tha
 | [**li-post**](li-post) | `/li-post` | Turns a raw idea into a LinkedIn post: three hook options from 21 proven formulas and one full draft in your own voice. Nothing is published without your yes. |
 | [**li-audit**](li-audit) | `/li-audit` | Post-mortem on what you have already published: which posts worked, why, and what to stop doing. |
 | [**li-profile**](li-profile) | `/li-profile` | Scores a LinkedIn profile out of 100 against a 12-part rubric and rewrites the parts that lose points. |
+| [**yt-script**](yt-script) | `/yt-script` | Writes a video script from a raw idea: hook options off 21 formulas, scored, then the full spoken script with retention beats marked. |
+| [**yt-package**](yt-package) | `/yt-package` | Writes and lints a video's title and thumbnail as one pairing, checking truncation, duplication and vagueness before publish. |
+| [**yt-audit**](yt-audit) | `/yt-audit` | Audits a channel end to end: packaging, consistency, the first fifteen seconds, and what to fix first. |
+| [**yt-viral**](yt-viral) | `/yt-viral` | Finds what is working in your niche and ranks videos by how far each beat its own channel, then names the formula. |
+| [**yt-retention**](yt-retention) | `/yt-retention` | Reads a YouTube Studio retention export, finds where viewers leave, and says what to change. |
 
 ```
   scope of the site                                             report + bugs.csv
@@ -36,9 +41,9 @@ A replica is only useful if it behaves like the real site. These skills turn tha
    per-page screenshot diffs      uncommitted fixes you review with git diff
 ```
 
-### LinkedIn skills
+### LinkedIn and YouTube skills
 
-`li-post`, `li-audit` and `li-profile` work from text you paste in (a draft idea, your analytics, your profile sections). They never post or edit anything on LinkedIn for you. `li-post` and `li-profile` pass drafts through a companion `/li-human` skill to make them read less like AI. That skill is not included here, so skip that step if you don't have it.
+The `yt-*` skills work from what you paste in too (a topic, a transcript, a retention CSV, a list of videos); a few ship small Python helpers (`hookscore.py`, `title.py`, `retention.py`, `swipe.py`) that run on plain `python3`. `li-post`, `li-audit` and `li-profile` work from text you paste in (a draft idea, your analytics, your profile sections). They never post or edit anything on LinkedIn for you. `li-post` and `li-profile` pass drafts through a companion `/li-human` skill to make them read less like AI. That skill is not included here, so skip that step if you don't have it.
 
 ## Highlights
 
@@ -57,7 +62,7 @@ cd claude-skills
 
 # install the skills
 mkdir -p ~/.claude/skills
-cp -R site-clone qa li-post li-audit li-profile ~/.claude/skills/
+cp -R site-clone qa li-post li-audit li-profile yt-script yt-package yt-audit yt-viral yt-retention ~/.claude/skills/
 
 # one-time setup for the screenshot helpers
 cd ~/.claude/skills/site-clone/scripts && npm install
@@ -96,7 +101,8 @@ claude-skills/
 │   └── scripts/              in-browser page audit with original-site diff, and run usage reporting
 ├── li-post/                  SKILL.md and the 21-hook library (hooks.json)
 ├── li-audit/                 SKILL.md
-└── li-profile/               SKILL.md and the scoring rubric (rubric.json)
+├── li-profile/               SKILL.md and the scoring rubric (rubric.json)
+└── yt-script, yt-package, yt-audit, yt-viral, yt-retention/   SKILL.md each, plus small Python helpers
 ```
 
 ## Contributing
