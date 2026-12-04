@@ -30,6 +30,7 @@ A replica is only useful if it behaves like the real site. These skills turn tha
 | [**yt-retention**](yt-retention) | `/yt-retention` | Reads a YouTube Studio retention export, finds where viewers leave, and says what to change. |
 | [**brandkit**](brandkit) | `/brandkit` | Generates premium brand-kit boards: logo concepts, colour, type and applications in one presentation-grade grid. |
 | [**explainer-reel**](explainer-reel) | `/explainer-reel` | Makes a sub-90-second 3D explainer reel end to end: story, voiceover, camera-driven Remotion scene and captions. Voice engine is flexible, Sarvam recommended first. |
+| [**launch-video**](launch-video) | `/launch-video` | Builds a 30-45 second product launch video in code: beat sheet, glass-UI product screens, typed prompt, proof and call to action, exported to MP4. |
 
 ```
   scope of the site                                             report + bugs.csv
@@ -64,7 +65,7 @@ cd claude-skills
 
 # install the skills
 mkdir -p ~/.claude/skills
-cp -R site-clone qa li-post li-audit li-profile yt-script yt-package yt-audit yt-viral yt-retention brandkit explainer-reel ~/.claude/skills/
+cp -R site-clone qa li-post li-audit li-profile yt-script yt-package yt-audit yt-viral yt-retention brandkit explainer-reel launch-video ~/.claude/skills/
 
 # one-time setup for the screenshot helpers
 cd ~/.claude/skills/site-clone/scripts && npm install
@@ -106,7 +107,8 @@ claude-skills/
 ├── li-profile/               SKILL.md and the scoring rubric (rubric.json)
 ├── yt-script, yt-package, yt-audit, yt-viral, yt-retention/   SKILL.md each, plus small Python helpers
 ├── brandkit/                 SKILL.md
-└── explainer-reel/           SKILL.md
+├── explainer-reel/           SKILL.md
+└── launch-video/             SKILL.md
 ```
 
 ## Contributing
